@@ -30,3 +30,6 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# executable file that can be built after it's cloned anywhere
+pokedexcli_go
