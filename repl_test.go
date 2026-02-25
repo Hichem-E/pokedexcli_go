@@ -21,6 +21,10 @@ func TestCleanInput(t *testing.T) {
 			input:    "this is a test sentence!",
 			expected: []string{"this", "is", "a", "test", "sentence!"},
 		},
+		{
+			input:    "  ",
+			expected: []string{},
+		},
 	}
 
 	for _, c := range cases {

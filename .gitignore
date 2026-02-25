@@ -33,3 +33,6 @@ go.work.sum
 
 # executable file that can be built after it's cloned anywhere
 pokedexcli_go
+
+# log files
+*.log
