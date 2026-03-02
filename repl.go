@@ -9,6 +9,7 @@ import (
 
 func startRepl() {
 	scanner := bufio.NewScanner(os.Stdin)
+	configInfo := config{next: "https://pokeapi.co/api/v2/location-area/", previous: "null"}
 
 	for {
 		fmt.Print("Pokedex > ")
@@ -20,7 +21,7 @@ func startRepl() {
 		}
 
 		if value, ok := getCommands()[words[0]]; ok {
-			err := value.callback()
+			err := value.callback(&configInfo)
 			if err != nil {
 				fmt.Println(err)
 			}
@@ -33,7 +34,7 @@ func startRepl() {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(c *config) error
 }
 
 func cleanInput(text string) []string {
@@ -52,22 +53,32 @@ func getCommands() map[string]cliCommand {
 			description: "Displays a help message",
 			callback:    commandHelp,
 		},
+		"map": {
+			name:        "map",
+			description: "show next 20 locations on the map",
+			callback:    commandMap,
+		},
+		"mapb": {
+			name:        "mapb",
+			description: "show previous 20 locations on the map",
+			callback:    commandMapBack,
+		},
 	}
 }
 
-func commandHelp() error {
+func commandHelp(ptr *config) error {
 	fmt.Println()
 	fmt.Println("Welcome to the Pokedex!")
-	fmt.Print("Usage:\n\n")
-	for _, val := range getCommands() {
-		fmt.Printf("%s: %s\n", val.name, val.description)
+	fmt.Println("Usage:\n")
+	for _, cmd := range getCommands() {
+		fmt.Printf("%s: %s\n", cmd.name, cmd.description)
 	}
 	fmt.Println()
 	return nil
 }
 
-func commandExit() error {
-	fmt.Print("Closing the Pokedex... Goodbye!\n")
+func commandExit(ptr *config) error {
+	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }

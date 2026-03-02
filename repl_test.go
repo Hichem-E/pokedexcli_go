@@ -43,3 +43,7 @@ func TestCleanInput(t *testing.T) {
 		}
 	}
 }
+
+// func TestHelpCommand(t *testing.T) {
+
+// }
